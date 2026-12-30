@@ -20,6 +20,7 @@ body {
 }
 
 .level-timer-container {
+  display: block;
   margin-top: 30px;
   color: red;
   font-weight: 300;
@@ -30,6 +31,7 @@ body {
 }
 
 .level-results-container {
+  display: none;
   margin-top: 30px;
 }
 

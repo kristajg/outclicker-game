@@ -1,0 +1,19 @@
+{
+  "name": "outclicker",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "repository": "",
+  "author": "Krista Goralczyk",
+  "license": "",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js  -e js,css,html -V"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.15"
+  }
+}

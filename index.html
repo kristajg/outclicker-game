@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- Outclicker (v0.1.0) -->
+    <meta name="viewport" content="width=device-width">
+    <title>Outclicker</title>
+    <meta itemprop="description" name="description" property="og:description" content="Clickapalooza.">
+		<!-- <meta itemprop="image" property="og:image" content="badgeimghere.png /> -->
+		<meta itemprop="name" property="og:title" content="Outclicker" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <!-- styles -->
+     <link rel="stylesheet" href="./assets/styles/styles.css">
+
+    <!-- js files -->
+    <script src="./assets/js/index.js"></script>
+  </head>
+  <body>
+    <div class="game-container">
+      <div class="game-header">outclick the computer</div>
+      <div>
+        <button class="game-btn" onclick='clickCounter()'>Click to make counter go up</button>
+        
+        <!-- click tally UI -->
+        <div>
+          <span>You: <span id="userScore">0</span></span>
+        </div>
+        <div>
+          <span>Computer: <span id="npcScore">0</span></span>
+        </div>
+
+        <div class="level-timer-container" id="level-timer" style="display:block">
+          <span>Time Left: <span id="levelTimerCounter">6</span></span>
+        </div>
+        <div class="current-level">
+          <span>Current Level: <span id="levelCounter">1</span></span>
+        </div>
+
+        <div class="level-results-container" id="level-results" style="display:none">
+          <div class="results-text">
+            Results: <span id="result-text"></span> <span id="differenceInClicks"></span> clicks.
+          </div>
+          <button class="game-btn" id="proceed-btn" onclick='advanceLevel()'></button>
+        </div>
+
+      </div>
+    </div>
+  </body>
+</html>

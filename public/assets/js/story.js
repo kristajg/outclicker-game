@@ -1,7 +1,10 @@
-// Story text
+// Story
 const story = {
-  text_1: "You are most adept at clicking. After countless trials you may be the one we’ve been waiting for…",
-  text_2: "The clicking fuels us. Our resolve. We grow ever stronger.",
+  event_1: {
+    txt: 'You are most adept at clicking. After countless trials you may be the one we&#39;ve been waiting for…',
+  },
+  event_2: {
+    txt: "The clicking fuels us. Our resolve. We grow ever stronger.",
+    background: "peach",
+  }
 }
-
-// Story events

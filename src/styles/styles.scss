@@ -6,6 +6,7 @@ body {
 .game-main-container {
   text-align: center;
   margin-top: 50px;
+
   .game-header {
     font-size: 26px;
     padding-bottom: 30px;
@@ -33,9 +34,9 @@ body {
 .level-results-container {
   display: none;
   margin-top: 30px;
-}
-
-.results-text {
-  font-weight: bold;
-  padding-bottom: 10px;
+  
+  .results-text {
+    font-weight: bold;
+    padding-bottom: 10px;
+  }
 }

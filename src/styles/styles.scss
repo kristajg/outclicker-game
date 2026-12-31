@@ -1,0 +1,41 @@
+body {
+  font-family: 'Courier New', monospace;
+  margin: 0;
+}
+
+.game-main-container {
+  text-align: center;
+  margin-top: 50px;
+  .game-header {
+    font-size: 26px;
+    padding-bottom: 30px;
+  }
+}
+
+.game-btn {
+  touch-action: manipulation;
+  cursor: pointer;
+  padding: 10px;
+  margin-bottom: 30px;
+}
+
+.level-timer-container {
+  display: block;
+  margin-top: 30px;
+  color: red;
+  font-weight: 300;
+}
+
+.current-level{
+  color: blue;
+}
+
+.level-results-container {
+  display: none;
+  margin-top: 30px;
+}
+
+.results-text {
+  font-weight: bold;
+  padding-bottom: 10px;
+}

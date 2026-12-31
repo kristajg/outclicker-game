@@ -8,12 +8,13 @@
   "license": "",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js  -e js,css,html -V"
+    "dev": "nodemon server.js  -e js,css,html -V & sass -w src/styles:public/assets/styles"
   },
   "dependencies": {
     "express": "^5.2.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.15"
+    "nodemon": "^3.1.15",
+    "sass": "^2.3.0"
   }
 }

@@ -5,6 +5,7 @@ let npcSpeedBoost = 1.2; // how fast the npc "clicks"
 let interval = null;
 let levelCounter = 1;
 let userWonLevel = false;
+let userStartBonus = 0;
 
 window.addEventListener('load', () => {
 	startLevel();
@@ -51,13 +52,29 @@ let endLevel = (storyProceed) => {
       // hide game ui
       document.getElementById("game-ui-container").style.display="none";
 
+      // reset inventory bonus to show nothing
+      changeHtml('story-inventory', '');
+      
       // get correct story obj & show story ui
       let s = story[levelCounter];
-      changeHtml('story-content', s.txt)
+      changeHtml('story-content', s.txt);
       document.getElementById("game-story-container").style.display="block";
 
-      // todo: change bg
+      // todo: change bg IN PROGRESS
+      // tone down color palette? it's a bit bright
+      if (s.background) {
+        document.body.style.background=s.background;
+      }
       // todo: inventory
+      if (s.inventory) {
+        let inv = inventory[s.inventory];
+        console.log('inv ', inv);
+        userStartBonus = inv.amount;
+        // TODO: show bonus text to user!!!
+        // TODO: style story-inventory its gonna look trash
+        changeHtml('story-inventory', inv.txt);
+      }
+
     } else {
       result = userScore - npcScore;
       changeHtml('result-text', `you beat the computer by ${result}`);
@@ -99,7 +116,7 @@ let advanceLevel = () => {
   
   // reset all counters to 0
   npcScore = 0;
-  userScore = 0;
+  userScore = 0 + userStartBonus;
   changeHtml('npcScore', npcScore);
   changeHtml('userScore', userScore);
 

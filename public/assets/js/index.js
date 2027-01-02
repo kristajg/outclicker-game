@@ -60,18 +60,12 @@ let endLevel = (storyProceed) => {
       changeHtml('story-content', s.txt);
       document.getElementById("game-story-container").style.display="block";
 
-      // todo: change bg IN PROGRESS
-      // tone down color palette? it's a bit bright
       if (s.background) {
         document.body.style.background=s.background;
       }
-      // todo: inventory
       if (s.inventory) {
         let inv = inventory[s.inventory];
-        console.log('inv ', inv);
         userStartBonus = inv.amount;
-        // TODO: show bonus text to user!!!
-        // TODO: style story-inventory its gonna look trash
         changeHtml('story-inventory', inv.txt);
       }
 

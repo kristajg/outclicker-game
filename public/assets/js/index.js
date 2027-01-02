@@ -10,6 +10,11 @@ window.addEventListener('load', () => {
 	startLevel();
 })
 
+// utils
+let changeHtml = (el = '', content = '0') => {
+	document.getElementById(el).innerHTML = content;
+}
+
 let startLevel = () => {
   // timer for level countdown
   interval = setInterval(() => {
@@ -23,22 +28,43 @@ let startLevel = () => {
       npcScore = Math.round(npcScore * npcSpeedBoost);
       changeHtml('npcScore', npcScore);
     } else {
-      endLevel();
+      endLevel(false);
     }
   }, 1000);;
 }
 
-let changeHtml = (el = '', content = '0') => {
-	document.getElementById(el).innerHTML = content;
-}
-
-let endLevel = () => {  
+let endLevel = (storyProceed) => {
+  // clear timer interval
+  clearInterval(interval);
+  interval = null;
   let result;
+
+  // if storyProceed, hide story ui
+  if (storyProceed) {
+    document.getElementById("game-story-container").style.display="none";
+    document.getElementById("game-ui-container").style.display="block";
+  }
+
   if (userScore > npcScore) {
-    result = userScore - npcScore;
-    changeHtml('result-text', `you beat the computer by ${result}`);
-    changeHtml('proceed-btn', 'next level');
-    userWonLevel = true;
+    // if user won & event is designated for this level, show
+    if (!storyProceed && levelEvents.includes(levelCounter)) {
+      // hide game ui
+      document.getElementById("game-ui-container").style.display="none";
+
+      // get correct story obj & show story ui
+      let s = story[levelCounter];
+      changeHtml('story-content', s.txt)
+      document.getElementById("game-story-container").style.display="block";
+
+      // todo: change bg
+      // todo: inventory
+    } else {
+      result = userScore - npcScore;
+      changeHtml('result-text', `you beat the computer by ${result}`);
+      changeHtml('proceed-btn', 'next level');
+      userWonLevel = true;
+    }
+
   } else {
     result = npcScore - userScore;
     changeHtml('result-text', `the computer beat you by ${result}`);
@@ -58,10 +84,6 @@ let clickCounter = () => {
 }
 
 let advanceLevel = () => {
-  // clear timer interval
-  clearInterval(interval);
-  interval = null;
-
   // remove visibility of results
   document.getElementById("level-results").style.display="none";
 
